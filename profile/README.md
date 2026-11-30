@@ -1,4 +1,4 @@
-<!-- This is the page at github.com/BathLimited. The plate at the top and the sign-off at the foot are cut from the mark by scripts/cut-profile-art.mjs; recut them there, don't edit the SVGs. The diagram and the map only draw on github.com itself, so check a change there, in both colour modes. -->
+<!-- This is the page at github.com/BathLimited. The plate at the top and the sign-off at the foot are cut from the mark by scripts/cut-profile-art.mjs; recut them there, don't edit the SVGs. The map only draws on github.com itself, so check a change there, in both colour modes. -->
 
 <p align="center">
   <a href="https://bath.limited">
@@ -13,7 +13,7 @@
 
 <p align="center">We build and look after the web applications, data, cloud platforms and devices your organisation runs on. When we’re done we hand it all over, written down, so whoever comes next can carry on without us.</p>
 
-<p align="center">We’re in Batheaston, and come to you in Bath, Bristol and Cardiff.<br>Anywhere else in the UK, we work over a shared screen.</p>
+<p align="center">We’re based in Bath, and come to you anywhere in the South West.<br>Anywhere else in the UK, we work over a shared screen.</p>
 
 ## What we do
 
@@ -50,20 +50,6 @@ At the end of a job you get the code, and a licence to anything we don’t hand 
 
 > [!NOTE]
 > Client work stays private to the client, so there’s no portfolio here. You can look at [bath.limited](https://bath.limited) itself, and [its colophon](https://bath.limited/colophon/) says how it’s made.
-
-## How bath.limited is built
-
-```mermaid
-flowchart TB
-  accTitle: How bath.limited is built and served
-  accDescr: The site's repository deploys to Cloudflare Workers through GitHub Actions, a second repository sets the DNS and the edge with Terraform, and readers get bath.limited.
-  repo["The site’s repository"] -- "every push to main,<br>and once a day" --> ci["GitHub Actions<br>builds, tests and deploys"]
-  ci -- "wrangler deploy" --> edge["Cloudflare Workers<br>the pages as flat files,<br>and the small Workers behind them"]
-  tf["A second repository<br>the DNS and the edge,<br>as Terraform"] -- "terraform apply" --> edge
-  edge --> reader(["bath.limited"])
-```
-
-A client’s site is set out the same way, in a repository with its own deploy, and all of it goes to them at the end.
 
 <details>
 <summary><b>For machines</b>: llms.txt, every page as Markdown, the feeds and our key</summary>

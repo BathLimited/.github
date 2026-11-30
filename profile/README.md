@@ -1,75 +1,85 @@
-<!-- This is the page at github.com/BathLimited. The diagram and the map only draw on github.com itself, so check a change there, in both colour modes. -->
+<!-- This is the page at github.com/BathLimited. The plate at the top and the sign-off at the foot are cut from the mark by scripts/cut-profile-art.mjs; recut them there, don't edit the SVGs. The diagram and the map only draw on github.com itself, so check a change there, in both colour modes. -->
 
 <p align="center">
   <a href="https://bath.limited">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="bath-limited-on-ink.svg">
-      <img src="bath-limited-on-paper.svg" alt="Bath Limited" width="440">
+      <source media="(prefers-color-scheme: dark)" srcset="circus-on-ink.svg">
+      <img src="circus-on-paper.svg" alt="The Bath Limited mark: the Circus in Bath, its three streets and the garden at its middle, drawn on rings to the golden ratio and turned to lie north." width="100%">
     </picture>
   </a>
 </p>
 
 <h1 align="center">Built to be inherited.</h1>
 
-We look after the web applications, cloud platforms and devices that organisations run on, and when we’re done we hand all of it over, written down, so whoever comes next can carry on without us.
+<p align="center">We build and look after the web applications, data, cloud platforms and devices your organisation runs on. When we’re done we hand it all over, written down, so whoever comes next can carry on without us.</p>
 
-We come to you in Bath, Bristol and Cardiff, and work over a shared screen for anyone in the UK.
+<p align="center">We’re in Batheaston, and come to you in Bath, Bristol and Cardiff.<br>Anywhere else in the UK, we work over a shared screen.</p>
 
-## Do good work for good people.
+## What we do
 
-Before we recommend anything, we’ll find out what you need and, if you’re happy for us to, spend time with the people who use the kit every day, because they know what gets in their way. We’ve no favourite platform and no answer decided in advance. If what you’ve got already does the job, we’ll say so and leave it alone.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="https://bath.limited/websites/">Websites & web apps</a></h3>
+      <p>Your website, and the web application you can’t buy off the shelf, from the first sketch to running live. Then we show your people how to keep it up to date themselves.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="https://bath.limited/data/">Data, APIs & AI</a></h3>
+      <p>The data you already hold, joined up from systems that don’t talk to each other and put where your people can use it, with assistants that answer from your own documents.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="https://bath.limited/cloud/">Cloud & Microsoft 365</a></h3>
+      <p>When we migrate an organisation, it’s usually over a weekend. Staff go home on a Friday and come back on Monday to find their email, files and phone numbers where they left them.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="https://bath.limited/devices/">Device management</a></h3>
+      <p>If it’s plugged in, we probably know how to look after it. A new laptop can go straight from the supplier to someone’s front door, ready once they sign in.</p>
+    </td>
+  </tr>
+</table>
 
-## Three things we do.
+## How we start
 
-| [Websites & web apps](https://bath.limited/websites/) | [Cloud & Microsoft 365](https://bath.limited/cloud/) | [Device management](https://bath.limited/devices/) |
-| :-- | :-- | :-- |
-| Website design & build<br>Accessibility to <abbr title="Web Content Accessibility Guidelines">WCAG</abbr> 2.2 AA<br>Web applications, data & AI<br>Bilingual Welsh & English sites | Microsoft 365, Azure & Google Workspace<br>Identity & sign-in: Entra ID, Google, Okta & single sign-on<br>Migrations, backup & business continuity<br>Teams Phone & cloud calling | Mobile device management: Jamf Pro & Intune<br>Zero-touch enrolment & rollout<br>Platform & directory migration<br>Security baselines & Cyber Essentials |
+Tell us what you need and, if you’re happy to, introduce us to the people who use the kit every day. We’ve no favourite platform, and if what you’ve got already does the job, we’ll say so and leave it alone. You’ll have a price before we start.
 
-When we migrate an organisation, staff go home on a Friday and come back on Monday to find their email, files and phone numbers exactly where they left them.
+## What we hand over
 
-## What we hand over.
-
-Nothing depends on one person remembering how it works, or on us being around to keep it running, and nobody gets locked into a platform that costs a fortune to leave. At the end of a job you get everything:
-
-- [x] the code and the rights to it
-- [x] the accounts
-- [x] the passwords and keys
-- [x] notes on why we did things the way we did
-
-If a job can’t be done like that, we’ll tell you before we start.
+At the end of a job you get the code, and a licence to anything we don’t hand over outright, along with the accounts, the passwords and keys, and notes on why we did things the way we did. Nothing depends on us being around to keep it running. If a job can’t be done like that, we’ll tell you before we start.
 
 > [!NOTE]
-> Client work here is private to the client it was built for, so there’s no portfolio to browse. The thing of ours to look at is [bath.limited](https://bath.limited) itself, and [its colophon](https://bath.limited/colophon/) says how it’s made.
+> Client work stays private to the client, so there’s no portfolio here. You can look at [bath.limited](https://bath.limited) itself, and [its colophon](https://bath.limited/colophon/) says how it’s made.
 
-## Where our own site lives.
+## How bath.limited is built
 
 ```mermaid
 flowchart TB
   accTitle: How bath.limited is built and served
-  accDescr: The site repository deploys to Cloudflare Workers through GitHub Actions, a second repository sets the DNS and the edge with Terraform, and readers get bath.limited.
+  accDescr: The site's repository deploys to Cloudflare Workers through GitHub Actions, a second repository sets the DNS and the edge with Terraform, and readers get bath.limited.
   repo["The site’s repository"] -- "every push to main,<br>and once a day" --> ci["GitHub Actions<br>builds, tests and deploys"]
-  ci -- "wrangler deploy" --> edge["Cloudflare Workers<br>the sheets as flat files,<br>and three small Workers"]
+  ci -- "wrangler deploy" --> edge["Cloudflare Workers<br>the pages as flat files,<br>and the small Workers behind them"]
   tf["A second repository<br>the DNS and the edge,<br>as Terraform"] -- "terraform apply" --> edge
   edge --> reader(["bath.limited"])
 ```
 
-A client’s site is set out the same way, in a repository with a deploy of its own, and the lot goes to them at the end of the job.
+A client’s site is set out the same way, in a repository with its own deploy, and all of it goes to them at the end.
 
 <details>
-<summary><b>For machines.</b> The site is written for them too.</summary>
+<summary><b>For machines</b>: llms.txt, every page as Markdown, the feeds and our key</summary>
+<br>
 
 | What | Where |
 | :-- | :-- |
 | A summary for assistants | [llms.txt](https://bath.limited/llms.txt) |
-| Every sheet as Markdown | [index.md](https://bath.limited/index.md), and the rest beside their pages |
+| Every page as Markdown | [index.md](https://bath.limited/index.md), and the rest beside their pages |
 | The journal’s feeds | [RSS](https://bath.limited/rss.xml) · [JSON](https://bath.limited/feed.json) |
-| The print edition, four pages of A4 | [edition.pdf](https://bath.limited/edition.pdf) |
 | Our card | [bath-limited.vcf](https://bath.limited/bath-limited.vcf) |
 | Our OpenPGP key | by [Web Key Directory](https://bath.limited/.well-known/openpgpkey/hu/im4cc8qhazwkfsi65a8us1bc5gzk1o4p), and as an OPENPGPKEY record in DNS |
-| How to tell us about a security problem | [security.txt](https://bath.limited/.well-known/security.txt), as [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116) sets it out |
+| Reporting a security problem | [security.txt](https://bath.limited/.well-known/security.txt), to [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116) |
 | Who made it | [humans.txt](https://bath.limited/humans.txt) |
 
-The front page comes to a terminal as a terminal sets text, and any page comes as Markdown when it’s asked for that way:
+From a terminal, the front page comes back as text, and any page comes back as Markdown if you ask for it:
 
 ```sh
 curl bath.limited
@@ -78,14 +88,9 @@ curl -H 'Accept: text/markdown' https://bath.limited/devices/
 
 </details>
 
-## Tell us a little about it.
-
-There’s no need for a brief; a line or two is plenty to start with. Use [the form](https://bath.limited/#contact), or email, ring or WhatsApp us if you’d rather, and we’ll usually reply within a working day.
-
-[bath.limited](https://bath.limited) · [Cymraeg](https://bath.limited/cy/) · hello [at] bath.limited · [01225 923923](tel:+441225923923) · [WhatsApp](https://wa.me/441225923923) · [Bluesky](https://bsky.app/profile/bath.limited)
-
 <details>
-<summary><b>On the map.</b> The registered office, as GitHub draws it.</summary>
+<summary><b>Where we are</b>: the registered office, on GitHub’s map</summary>
+<br>
 
 ```geojson
 {
@@ -107,10 +112,20 @@ The same point is in DNS: `dig LOC bath.limited`.
 
 </details>
 
+## Get in touch
+
+There’s no need for a brief; a line or two is plenty to start with. Use [the form](https://bath.limited/#contact), or email, ring or WhatsApp us, and we’ll usually reply within a working day. If all you’re after is a second opinion, that’s welcome too.
+
+[bath.limited](https://bath.limited) · [Cymraeg](https://bath.limited/cy/) · hello [at] bath.limited · [01225 923923](tel:+441225923923) · [WhatsApp](https://wa.me/441225923923) · [Bluesky](https://bsky.app/profile/bath.limited)
+
 > [!IMPORTANT]
 > Found a security problem in something of ours? [SECURITY.md](https://github.com/BathLimited/.github/blob/main/SECURITY.md) says how to tell us, and how to encrypt it to us.
 
-<sub>Bath Limited is registered in England & Wales, [No. 14236546](https://find-and-update.company-information.service.gov.uk/company/14236546), at 214 High Street, Batheaston, Bath BA1 7QZ,[^1] and with the Information Commissioner’s Office as [ZB514571](https://ico.org.uk/ESDWebPages/Entry/ZB514571). Our PGP key is <code>D869 A7C6 C803 A4AC 6219 EF0F A0E0 A15A 3816 6B6D</code>. Nothing of ours watches you on the site: no analytics, no third-party requests, and one cookie holding the language you last read it in.[^2]</sub>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="sign-off-on-ink.svg">
+    <img src="sign-off-on-paper.svg" alt="" width="100%">
+  </picture>
+</p>
 
-[^1]: Drawn above, kept as [GeoJSON](registered-office.geojson), and in DNS: `dig LOC bath.limited`.
-[^2]: Cloudflare, which serves the site, keeps the ordinary record of each request, as any server does. [The privacy statement](https://bath.limited/privacy/) says what that amounts to.
+<sub>Bath Limited is registered in England & Wales, [No. 14236546](https://find-and-update.company-information.service.gov.uk/company/14236546), at 214 High Street, Batheaston, Bath BA1 7QZ, and with the Information Commissioner’s Office as [ZB514571](https://ico.org.uk/ESDWebPages/Entry/ZB514571). Our PGP key is <code>D869 A7C6 C803 A4AC 6219 EF0F A0E0 A15A 3816 6B6D</code>. The site has no pixels, advertising or anyone else’s analytics. We count visits ourselves, and its one cookie remembers the language you chose. [The privacy statement](https://bath.limited/privacy/) has the rest.</sub>
